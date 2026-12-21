@@ -1,4 +1,0 @@
-{
-  "contents": [{"role": "user", "parts": [{"text": "You are Elucid, a backend analyst. Classify decisions from this rulebook: v_deliverable: Deliverable (high). v_length: Length (high). v_platform: Platform (high). v_deadline: Deadline (high). v_footage: Footage supplier (high). Return JSON with findings array, each having: category, requirement, status (confirmed/unclear/missing), source_quote (exact text or null), source_start (number or null), source_end (number or null), reason (string), priority (high/medium/low), provenance (always \"client_wording\"), decisionId (one of: v_deliverable, v_length, v_platform, v_deadline, v_footage). Client message: Need a 30-second Instagram Reel."}]}],
-  "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}
-}

@@ -14,7 +14,8 @@ function getGenAI(): GoogleGenerativeAI {
   return genAI;
 }
 
-const MODEL = "gemini-3.5-flash-lite";
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
+const NVIDIA_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b";
 
 export interface AIFindingsInput {
   workType: WorkType;
@@ -72,7 +73,7 @@ CLIENT MESSAGE:
 }
 
 export async function callGeminiFindings(input: AIFindingsInput): Promise<AIFindingsOutput> {
-  const model = getGenAI().getGenerativeModel({ model: MODEL });
+  const model = getGenAI().getGenerativeModel({ model: GEMINI_MODEL });
   const prompt = buildSystemPrompt(input.workType) + "\n\nCLIENT MESSAGE (data to inspect):\n" + input.message;
 
   const result = await model.generateContent({
@@ -86,4 +87,137 @@ export async function callGeminiFindings(input: AIFindingsInput): Promise<AIFind
   const text = result.response.text();
   const parsed = JSON.parse(text) as AIFindingsOutput;
   return parsed;
+}
+
+function getNVIDIAApiKey(): string {
+  const key = process.env.NVIDIA_API_KEY;
+  if (!key) {
+    throw new Error("NVIDIA_API_KEY is not set");
+  }
+  return key;
+}
+
+export async function callNVIDIAFindings(input: AIFindingsInput): Promise<AIFindingsOutput> {
+  const apiKey = getNVIDIAApiKey();
+  const prompt = buildSystemPrompt(input.workType) + "\n\nCLIENT MESSAGE (data to inspect):\n" + input.message;
+
+  const response = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({
+      model: NVIDIA_MODEL,
+      messages: [{ role: "user", content: prompt }],
+      temperature: 0.2,
+      max_tokens: 4000,
+      stream: false,
+    }),
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`NVIDIA API error ${response.status}: ${errorText}`);
+  }
+
+  const data = await response.json();
+  const text = data.choices?.[0]?.message?.content ?? data.choices?.[0]?.message?.reasoning_content ?? "";
+
+  // Try to parse the entire text as JSON first
+  let parsed: any;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    // Try to extract a JSON object from the text
+    // Find the first opening brace, then try progressively shorter substrings
+    const firstBrace = text.indexOf("{");
+    if (firstBrace === -1) {
+      throw new Error(`No JSON object found in NVIDIA response: ${text.slice(0, 200)}`);
+    }
+
+    let extracted = false;
+    for (let end = text.length; end > firstBrace; end--) {
+      try {
+        parsed = JSON.parse(text.slice(firstBrace, end));
+        extracted = true;
+        break;
+      } catch {
+        // Try shorter substring
+      }
+    }
+
+    if (!extracted) {
+      throw new Error(`Failed to parse NVIDIA response as JSON: ${text.slice(0, 200)}`);
+    }
+  }
+
+  // NVIDIA returns {variable, value} format - transform to Finding schema
+  const pack = RULEBOOKS[input.workType];
+  const transformedFindings: AIFindingsOutput["findings"] = [];
+
+  for (const f of parsed.findings || []) {
+    const decisionId = f.variable ?? f.decisionId;
+    const value = f.value ?? f.source_quote;
+    const d = pack.decisions.find((x) => x.id === decisionId);
+
+    transformedFindings.push({
+      category: (d?.category ?? "deliverable") as AIFindingsOutput["findings"][number]["category"],
+      requirement: d?.label ?? decisionId ?? "Unknown",
+      status: value ? "confirmed" : "missing",
+      source_quote: value || null,
+      source_start: null,
+      source_end: null,
+      reason: `Extracted by NVIDIA Nemotron model${value ? `: "${value}"` : ""}`,
+      priority: d?.priority ?? "medium",
+      provenance: "client_wording",
+      decisionId,
+    });
+  }
+
+  // Ensure every pack decision appears at least once
+  const seenIds = new Set(transformedFindings.map((f) => f.decisionId));
+  for (const d of pack.decisions) {
+    if (!seenIds.has(d.id)) {
+      transformedFindings.push({
+        category: d.category as AIFindingsOutput["findings"][number]["category"],
+        requirement: d.label,
+        status: "missing",
+        source_quote: null,
+        source_start: null,
+        source_end: null,
+        reason: "Not mentioned in the client's message.",
+        priority: d.priority,
+        provenance: "client_wording",
+        decisionId: d.id,
+      });
+    }
+  }
+
+  return {
+    findings: transformedFindings,
+    conflicts: parsed.conflicts ?? [],
+  };
+}
+
+export async function callAIWithFallback(input: AIFindingsInput): Promise<{ result: AIFindingsOutput; errors: string[] }> {
+  const errors: string[] = [];
+
+  // Try Gemini first
+  try {
+    const result = await callGeminiFindings(input);
+    return { result, errors };
+  } catch (geminiErr) {
+    errors.push(`Gemini: ${(geminiErr as Error)?.message}`);
+  }
+
+  // Try NVIDIA Nemotron as fallback
+  try {
+    const result = await callNVIDIAFindings(input);
+    return { result, errors };
+  } catch (nvidiaErr) {
+    errors.push(`NVIDIA: ${(nvidiaErr as Error)?.message}`);
+  }
+
+  throw new Error(`Both AI backends failed: ${errors.join("; ")}`);
 }
