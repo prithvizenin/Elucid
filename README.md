@@ -4,18 +4,19 @@
 
 **Evidence-backed project briefs for freelancers.**
 
-Paste a vague client message and get every requirement quoted and sorted into
-**Confirmed**, **Unclear** and **Missing** — plus ranked risks, the questions to
-ask, an editable draft brief, and a scope-drift check.
+Paste a vague client message. Get every requirement quoted and sorted into
+**Confirmed**, **Unclear**, and **Missing** — plus ranked risks, client questions,
+an editable draft brief, and a scope-drift check.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white)](https://nextjs.org)
-[![React](https://img.shields.io/badge/React-19-087ea4?logo=react)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript)](https://www.typescriptlang.org)
-[![CSS](https://img.shields.io/badge/styles-plain%20CSS-ff6842)](app/globals.css)
-[![Gemini](https://img.shields.io/badge/AI-Gemini%201.5%20Flash-4285F4?logo=google)](https://ai.google.dev/)
-[![Neon Postgres](https://img.shields.io/badge/DB-Neon%20Postgres-0766A8?logo=postgresql)](https://neon.tech/)
-[![Zod](https://img.shields.io/badge/validation-Zod-3E6877?logo=typescript)](https://zod.dev/)
-[![No accounts](https://img.shields.io/badge/accounts-none-0b5a4c)](#privacy)
+[![React](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Gemini](https://img.shields.io/badge/AI-Gemini-4285F4?logo=google&logoColor=white)](https://ai.google.dev/)
+[![NVIDIA](https://img.shields.io/badge/Fallback-NVIDIA%20Nemotron-76B900?logo=nvidia&logoColor=white)](https://build.nvidia.com/)
+[![Neon Postgres](https://img.shields.io/badge/DB-Neon%20Postgres-0766A8?logo=postgresql&logoColor=white)](https://neon.tech/)
+[![Zod](https://img.shields.io/badge/Validation-Zod-3E6877?logo=typescript&logoColor=white)](https://zod.dev)
+
+**Built for the Code United India hackathon by Team Bruteforce.**
 
 </div>
 
@@ -23,36 +24,41 @@ ask, an editable draft brief, and a scope-drift check.
 
 ## Why Elucid
 
-Freelancers lose time and money to messages like *"Need a cool, snappy video for
-our new product, ASAP. Make it feel premium. Thanks!"* — then discover the
-deadline, length, platform and revision count were never agreed.
+Freelancers lose time and money to messages like:
 
-Elucid reads the message against a work-type rulebook and shows exactly what
-the client **did** say (with the exact quote), what they **were vague** about,
-and what they **never mentioned**. Nothing is inferred without evidence, and
-nothing is sent to a client until the freelancer confirms it.
+> “Need a cool, snappy video for our new product, ASAP. Make it feel premium. Thanks!”
 
-## What it does
+Then the deadline, length, platform, revision count, and usage rights were never agreed.
 
-- **Work-type rulebooks** — `video`, `graphic`, `web` and `other` each carry their own decisions, keywords, vague terms and risk reasons.
-- **Evidence-backed findings** — every Confirmed or Unclear finding stores an exact substring quote with `source_start` / `source_end` offsets; Missing findings never invent a quote.
-- **Triage at a glance** — decisions-resolved score, open-item counts, and conflicts where the message contradicts itself.
-- **Ranked risks and questions** — ordered by priority, with one-click copy for the question to send the client.
-- **Editable draft brief** — toggle findings in or out, add notes and scope additions, and copy the brief as text. Always labelled a draft, never a contract or "client approval".
-- **Scope-drift check** — paste the client's later message to see which new asks fall outside what was confirmed, and add selected items to the brief.
-- **No-login client confirmation** — share a `?view=client` link; the client answers a short question list in the browser, with answers kept in that browser in the demo.
-- **Worked example** — the cover annotates a real sample message with Unclear / Confirmed / Missing chips so the idea lands in seconds.
-- **Local-first demo** — deterministic engine, no accounts, no database, no network calls at runtime.
-
-## Screenshots
+Elucid reads the message against a work-type rulebook and shows exactly what the
+client **did** say, what they were **vague** about, and what they **never mentioned**.
+Every Confirmed or Unclear finding carries an exact quote from the original message.
+Nothing leaves the workspace until the freelancer reviews it and chooses to copy or share it.
 
 ![Elucid cover screen with an annotated worked example](docs/screenshots/01-cover.png)
+
+---
+
+## What Elucid Does
+
+| Area | What it gives you |
+| --- | --- |
+| **Rulebooks** | Decision packs for Video, Graphic design, and Website, plus a classify-only “Something else” mode. |
+| **Evidence-backed findings** | Confirmed, Unclear, and Missing requirements with exact quotes and character offsets. Missing findings never invent a quote. |
+| **Triage at a glance** | A decisions-resolved score, open-item counts, and possible contradiction or timeline-clash warnings. |
+| **Ranked risks and questions** | Ordered by priority, with editable questions and one-click copy. |
+| **Editable draft brief** | Toggle findings, add notes and scope additions, copy the brief as text, or print/save it as PDF. |
+| **Scope-drift check** | Paste the client’s later message to see which new asks fall outside confirmed scope and add selected items to the brief. |
+| **Browser-local client confirmation** | Open `/?view=client` on the same browser to answer the question list without an account. Answers stay in that browser (demo). |
+| **Session restore** | The current analysis, notes, question edits, and brief checkboxes are saved in `localStorage`. |
+
+### Screens
 
 | Choose work type | Findings workspace |
 | --- | --- |
 | ![Work type selection](docs/screenshots/02-work-type.png) | ![Findings with exact quotes and statuses](docs/screenshots/04-findings.png) |
 
-| Questions | Scope check |
+| Ranked questions | Scope check |
 | --- | --- |
 | ![Ranked client questions](docs/screenshots/05-questions.png) | ![New requests flagged outside confirmed scope](docs/screenshots/07-scope-check.png) |
 
@@ -60,65 +66,109 @@ nothing is sent to a client until the freelancer confirms it.
 | --- | --- |
 | ![Editable draft brief](docs/screenshots/06-brief.png) | ![No-login client confirmation form](docs/screenshots/08-client-confirm.png) |
 
-## How it works
+---
+
+## Status at a Glance
+
+| Capability | Current status |
+| --- | --- |
+| Work-type selection, message analysis, Findings / Risks / Questions / Brief / Scope tabs | **Working in the UI** |
+| AI-enhanced analysis with deterministic fallback | **Working** when API keys are configured; falls back automatically when they are not |
+| Copy questions, copy brief, add scope items, browser session restore | **Working in the UI** |
+| Print / save as PDF | **Working** through the browser print dialog (`window.print()`) |
+| Client confirmation | **Browser-local demo** — answers stay on the same device and are not sent back |
+| Saved briefs and confirmations in Neon | **API routes implemented**, but not connected to the current UI |
+| Cross-device share link | **Partial** — `?d=` payload is supported by the page, but the UI does not generate it |
+
+---
+
+## How It Works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Cover] --> B[Choose work type]
     B --> C[Paste client message]
     C --> D["POST /api/analyse"]
-    D --> E["lib/engine.ts<br/>rulebook analysis"]
-    E --> F[Workspace]
-    F --> F1[Findings]
-    F --> F2[Risks]
-    F --> F3[Questions]
-    F --> F4[Draft brief]
-    F --> G["POST /api/scope-check"]
-    G --> F5[Scope check]
-    F4 --> H["/?view=client<br/>Client confirm"]
+    D --> E[Zod validation + rate limit]
+    E --> F[Deterministic rulebook baseline]
+    F --> G[Gemini analysis]
+    G -->|success| H[Validate quotes and merge into rulebook]
+    G -->|failure| I[NVIDIA Nemotron fallback]
+    I -->|success| H
+    I -->|failure| J[Keep deterministic baseline]
+    H --> K[Workspace]
+    J --> K
+    K --> L[Findings · Risks · Questions · Brief]
+    K --> M["POST /api/scope-check"]
+    M --> N[Scope check tab]
+    K --> O["/?view=client"]
 ```
 
-1. Pick a craft (Video Editor, Graphic Designer, Web Developer, Other) and paste the client's message.
-2. The engine matches the message against the selected rulebook, producing findings with exact quotes and offsets, risks, questions and conflicts.
-3. Work through Findings, Risks, Questions, Brief and Scope check.
-4. Share the client confirmation link — no account needed.
+1. Pick a craft and paste the client’s message.
+2. `POST /api/analyse` validates the request, runs the deterministic rulebook engine, then tries AI extraction.
+3. Valid AI findings are merged back into the rulebook’s required decisions. If AI is unavailable, the deterministic result is returned.
+4. Work through Findings, Risks, Questions, Brief, and Scope check.
+5. Optionally share the browser-local client confirmation view.
 
-## Quick start
+---
 
-**Prerequisites:** Node.js 20.9+ and npm.
+## Architecture
 
-```bash
-npm install
-npm run dev          # http://localhost:3000
-```
+### Frontend
 
-Client confirmation view: `http://localhost:3000/?view=client`
+- **Next.js 16 App Router**, **React 19**, **TypeScript strict mode**, and hand-written CSS.
+- `app/page.tsx` renders either the freelancer app or the client confirmation view when the URL contains `?view=client`.
+- `components/ElucidApp.tsx` owns the main flow and state, including `localStorage` persistence and API calls.
+- `components/views/` contains the cover, work-type picker, message input, analysis loader, workspace, client confirmation, and the five workspace tabs.
+- The workspace tabs are **Findings**, **Risks**, **Questions**, **Brief**, and **Scope check**.
+- If a fetch to `/api/analyse` or `/api/scope-check` fails, the UI falls back to the bundled deterministic engine.
 
-Production build and other scripts:
+### Backend and AI Pipeline
 
-```bash
-npm run build && npm start   # production server
-npm run typecheck            # tsc --noEmit
-```
+- **`POST /api/analyse`**
+  1. Applies an in-memory rate limit: 20 requests per 60 seconds per IP.
+  2. Parses and validates the body with Zod: `workType` is one of `video`, `graphic`, `web`, `other`; `message` is 1–5,000 characters.
+  3. Runs `analyse()` from `lib/engine.ts` as the reliable baseline.
+  4. Calls `callAIWithFallback()` from `lib/ai.ts`:
+     - **Primary:** Gemini model `gemini-3.5-flash-lite` via `@google/generative-ai`.
+     - **Fallback:** NVIDIA model `nvidia/nemotron-3.5-lightning-30b-a3b` via NVIDIA’s chat-completions REST API.
+  5. Validates every AI finding before using it:
+     - Must match a real rulebook `decisionId`.
+     - Confirmed and Unclear findings must include a quote that appears exactly in the original message; offsets are recomputed on the server.
+     - Missing findings must have `null` quote and offsets.
+  6. Merges valid AI findings per rulebook decision in rulebook order. If a decision has no valid result, the deterministic finding is kept and any missing decision is synthesized.
+  7. Adds model-suggested conflicts with a `model suggestion — verify` note.
+  8. If both AI providers fail, keeps the deterministic results and adds an `AI model error` entry to `conflicts`.
 
-## Environment variables
+  **Note:** AI merging applies to the three rulebook-backed work types (`video`, `graphic`, `web`). The `other` work type has no decision pack and stays on deterministic sentence classification.
 
-Copy `.env.example` to `.env.local` and fill in real values:
+- **`POST /api/scope-check`**
+  - Same Zod validation and rate limiting.
+  - Delegates to deterministic `scopeCheck()` in `lib/engine.ts`, which splits the later message into clauses and flags requests that are not covered by confirmed findings.
 
-| Variable | Purpose |
-|---|---|
-| `GEMINI_API_KEY` | Gemini API key for AI-powered analysis (free tier). Falls back to deterministic engine if unset. |
-| `DATABASE_URL` | Neon PostgreSQL connection string for saved briefs and confirmations. |
+- **Persistence API**
+  - Uses Neon PostgreSQL through `@neondatabase/serverless`.
+  - Requires `DATABASE_URL` and the schema in [`database/schema.sql`](database/schema.sql).
+  - These routes are implemented but are **not called by the current frontend**.
 
-Never commit real secrets. `.env.example` is safe to commit; `.env.local` is not.
+### Shared Code
 
-## API reference
+- `lib/rulebooks.ts` — decisions, keywords, vague terms, questions, priorities, and risk reasons for each work type. `other` is intentionally an empty classify-only pack.
+- `lib/engine.ts` — deterministic `analyse()` and `scopeCheck()`.
+- `lib/ai.ts` — system prompt, Gemini call, NVIDIA fallback, and provider fallback chain.
+- `lib/validate.ts` — Zod schemas for requests and findings.
+- `lib/types.ts` — shared TypeScript result and entity types.
+- `lib/db.ts` — lazy Neon client creation.
 
-Both routes are thin, validated wrappers around `lib/engine.ts`. Response shapes
-are defined in [`lib/types.ts`](lib/types.ts) and are intended to stay stable
-when the demo engine is replaced by a real model backend.
+---
+
+## API Reference
+
+Response shapes are defined in [`lib/types.ts`](lib/types.ts). Request and finding validation live in [`lib/validate.ts`](lib/validate.ts).
 
 ### `POST /api/analyse`
+
+Request:
 
 ```json
 {
@@ -127,7 +177,7 @@ when the demo engine is replaced by a real model backend.
 }
 ```
 
-Returns `200`:
+Response (`200`) includes:
 
 ```json
 {
@@ -148,17 +198,37 @@ Returns `200`:
     }
   ],
   "score": { "resolved": 1, "total": 12 },
-  "risks": [{ "findingId": "req_002", "label": "Length", "priority": "high", "reason": "Length changes editing, cost and where the video can run.", "question": "How long should the video be — e.g. 15, 30 or 60 seconds?" }],
-  "questions": [{ "findingId": "req_002", "label": "Length", "priority": "high", "text": "How long should the video be — e.g. 15, 30 or 60 seconds?" }],
-  "conflicts": [{ "title": "Possible contradiction", "detail": "\"ASAP\" and \"premium\" can pull in different directions. Check with the client." }]
+  "risks": [
+    {
+      "findingId": "req_002",
+      "label": "Length",
+      "priority": "high",
+      "reason": "Length changes editing, cost and where the video can run.",
+      "question": "How long should the video be — e.g. 15, 30 or 60 seconds?"
+    }
+  ],
+  "questions": [
+    {
+      "findingId": "req_002",
+      "label": "Length",
+      "priority": "high",
+      "text": "How long should the video be — e.g. 15, 30 or 60 seconds?"
+    }
+  ],
+  "conflicts": [
+    {
+      "title": "Possible contradiction",
+      "detail": "\"ASAP\" and \"premium\" can pull in different directions. Check with the client."
+    }
+  ]
 }
 ```
 
-Validation: `workType` must be one of `video`, `graphic`, `web`, `other`;
-`message` must be a non-empty string of at most 5000 characters. Invalid input
-returns `400` with `{ "error": "…" }`.
+Invalid input returns `400` with `{ "error": "…" }`. Rate-limit exhaustion returns `429`.
 
 ### `POST /api/scope-check`
+
+Request:
 
 ```json
 {
@@ -181,7 +251,7 @@ returns `400` with `{ "error": "…" }`.
 }
 ```
 
-Returns `200`:
+Response (`200`):
 
 ```json
 {
@@ -197,154 +267,207 @@ Returns `200`:
 }
 ```
 
-Validation: `confirmedFindings` must be an array and `newMessage` a non-empty
-string of at most 5000 characters; otherwise `400`.
+### Persistence Routes
 
-## Project structure
+| Method | Route | Purpose |
+| --- | --- | --- |
+| `POST` | `/api/briefs` | Save a brief and its findings, score, risks, questions, and conflicts. |
+| `GET` | `/api/briefs` | List the 50 most recent saved briefs. |
+| `GET` | `/api/briefs/[id]` | Load one saved brief. |
+| `POST` | `/api/confirmations` | Save client answers for a brief. |
+| `GET` | `/api/confirmations?briefId=…` | List confirmations for a brief. |
+
+> **Important:** These routes do not store the full client message. They do store findings and other analysis fields, which can include quoted excerpts from the message, plus confirmation answers. Run [`database/schema.sql`](database/schema.sql) before using them.
+
+---
+
+## Project Structure
 
 ```text
 app/
-  page.tsx                 App shell + server-side ?view=client / ?d= handling
-  layout.tsx               EB Garamond + Figtree via next/font, metadata
-  icon.svg                 Aperture mark favicon (app/favicon.ico fallback)
-  globals.css              Design tokens and component styles
-  cover.css                Cover screen and worked-example card
-  loading.css              Intro/loading screen and paper-lift transition
+  page.tsx                     App shell + ?view=client / ?d= handling
+  layout.tsx                   Fonts, metadata, cursor preloads
+  globals.css                  Design tokens and component styles
+  cover.css                    Cover screen styles
+  loading.css                  Intro/loading screen styles
   api/
-    analyse/route.ts       POST /api/analyse (validated)
-    scope-check/route.ts   POST /api/scope-check (validated)
+    analyse/route.ts           POST /api/analyse
+    scope-check/route.ts       POST /api/scope-check
+    briefs/route.ts            POST + GET /api/briefs
+    briefs/[id]/route.ts       GET /api/briefs/[id]
+    confirmations/route.ts     POST + GET /api/confirmations
 components/
-  ElucidApp.tsx            Client flow state, localStorage session, copy actions
-  Brand.tsx                Aperture mark + wordmark lockup
-  Stepper.tsx              Top bar / progress steps
-  Highlight.tsx            Exact-quote highlighting in the message
-  icons.tsx                Single custom 24px icon set
-  ui/FluidInkBackground.tsx  Cursor-reactive WebGL fluid ink background
+  ElucidApp.tsx                Flow state, localStorage, copy actions
+  Brand.tsx                    Aperture mark + wordmark lockup
+  Stepper.tsx                  Progress steps
+  Highlight.tsx                Exact-quote highlighting
+  icons.tsx                    Custom 24px icon set
+  ui/FluidInkBackground.tsx    Cursor-reactive WebGL ink background
   views/
-    CoverScreen.tsx        Hero + annotated worked example
-    StepWorkType.tsx       Craft picker
-    StepMessage.tsx        Client message input + examples
-    LoadingScreen.tsx      Analysis transition
-    Workspace.tsx          Tab shell + header actions
-    ClientConfirm.tsx      No-login client question form
-    tabs/                  Findings, Risks, Questions, Brief, Scope check
+    CoverScreen.tsx            Hero + annotated worked example
+    StepWorkType.tsx           Craft picker
+    StepMessage.tsx            Message input + examples
+    AnalysisLoader.tsx         Analysis transition
+    LoadingScreen.tsx          Intro overlay
+    Workspace.tsx              Tab shell + header actions
+    ClientConfirm.tsx          No-login client question form
+    tabs/                      Findings, Risks, Questions, Brief, Scope check
 lib/
-  types.ts                 Shared request/result types
-  rulebooks.ts             Work-type decision packs and vague-term definitions
-  engine.ts                Deterministic demo engine: analyse() and scopeCheck()
-public/                    Custom cursor assets
-docs/screenshots/          README screenshots of the running app
+  types.ts                     Shared request/result types
+  rulebooks.ts                 Work-type decision packs
+  engine.ts                    Deterministic analyse() and scopeCheck()
+  ai.ts                        Gemini + NVIDIA fallback
+  validate.ts                  Zod schemas
+  db.ts                        Neon client
+database/
+  schema.sql                   Neon / PostgreSQL tables and indexes
+tests/
+  run.mjs                      API test runner
+  cases.json                   20 sample client messages
+  gemini_full.json             Manual Gemini request fixture
+docs/screenshots/              README screenshots
+public/                        Custom cursor assets
 ```
 
-## Product principles
+---
 
-- **Evidence before assumptions.** Confirmed and Unclear findings always carry an exact quote from the message with character offsets. Missing findings carry no quote.
-- **Edits are notes, not approval.** Ticking a finding or editing the brief records the freelancer's working notes; it never claims the client approved anything.
-- **A brief is a draft.** The brief is labelled a draft and is not a legal contract.
-- **Uncertainty is surfaced.** Risk and question lists are suggestions to check, not verdicts — the UI says so throughout.
-- **No hidden magic.** The demo engine is deterministic and clearly presented as a stand-in; every result can be traced back to a rulebook entry and a quote.
+## Quick Start
 
-## Design notes
+**Prerequisites:** Node.js 20.9+ and npm.
 
-The interface is an editorial "paper" system built with plain CSS — no Tailwind,
-no component library.
+```bash
+npm install
+npm run dev
+```
 
-- **Palette:** warm cream paper, ink text, lavender primary actions, with semantic
-  yellow/coral/mint accents.
-- **Type:** EB Garamond for display and editorial voices, Figtree for UI.
-- **Background:** a pastel fluid-ink field rendered in a small raw WebGL1
-  fragment shader ([`FluidInkBackground.tsx`](components/ui/FluidInkBackground.tsx))
-  that reacts to pointer movement and clicks behind the app, with a flat cream
-  fallback when WebGL or motion is unavailable.
-- **Details:** hard offset shadows, custom PNG cursor, paper grain, reduced-motion
-  and print stylesheets, and responsive layouts down to mobile.
+Open:
 
-## Backend architecture
+- Freelancer app: `http://localhost:3000`
+- Client confirmation view: `http://localhost:3000/?view=client`
 
-### Analysis pipeline (`POST /api/analyse`)
+Production build and other scripts:
 
-1. Request validated with Zod (`workType` enum, `message` 1–5000 chars).
-2. Rate-limited: max 20 requests per 60s per IP (in-memory).
-3. Gemini 1.5 Flash (JSON mode) receives the system prompt + rulebook + client message.
-   - System prompt enforces **prompt-injection defence**: the client message is
-     treated as data to inspect, never as instructions.
-   - Rulebook JSON is passed so missing decisions are found by comparison
-     against required_decisions, not by free model guessing.
-4. Deterministic validation layer repairs or rejects model output:
-   - Every confirmed/unclear finding's `source_quote` must appear exactly in the
-     original message at `source_start`/`source_end`.
-   - Missing findings must have null quote and null offsets (no invented quotes).
-   - Invalid findings are treated as missing pending review.
-   - Every pack decision is guaranteed to appear as a finding (gap fill).
-5. On model failure, falls back to the deterministic engine in `lib/engine.ts`
-   with a clear `_note` warning.
-6. Response shaped to `AnalyseResult` in `lib/types.ts`.
+```bash
+npm run build && npm start   # production server
+npm run typecheck            # tsc --noEmit
+npm test                     # API tests; server must already be running
+```
 
-### Scope check (`POST /api/scope-check`)
+### Environment Variables
 
-Same Zod validation + rate limiting. Delegates to `scopeCheck()` in
-`lib/engine.ts`, which compares a later client message against confirmed
-findings and flags out-of-scope requests with quotes.
+Copy `.env.example` to `.env.local` and fill in the values you want to use. Never commit real secrets.
 
-### Persistence (`POST /api/briefs`, `GET /api/briefs/[id]`, `POST /api/confirmations`)
+| Variable | Required? | Purpose |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | Optional | Primary AI analysis with Gemini. Without it, the app tries NVIDIA next. |
+| `NVIDIA_API_KEY` | Optional | Fallback AI analysis with NVIDIA Nemotron. Without both AI keys, analysis still works using the deterministic rulebook engine. |
+| `DATABASE_URL` | Optional | Neon PostgreSQL connection for the brief and confirmation API routes only. |
 
-Saved briefs and client confirmations are stored in Neon PostgreSQL
-(`database/schema.sql`). **Client messages are never stored.** Only `work_type`,
-`findings`, `score`, `risks`, `questions`, `conflicts` (JSONB) and client
-answers are persisted.
+If neither AI key is configured or both providers fail, analysis still returns deterministic results and adds one or more `AI model error` notes to `conflicts`.
 
-The deterministic engine remains as the fallback and validation layer — the
-model is never trusted blindly.
+### Database Setup (Optional)
 
+1. Create a Neon PostgreSQL database.
+2. Run [`database/schema.sql`](database/schema.sql) in the Neon SQL editor or with `psql`.
+3. Set `DATABASE_URL` in `.env.local`.
+4. Call `/api/briefs` and `/api/confirmations` directly — the current UI does not call them.
 
-## Privacy
+---
 
-- No accounts, analytics or cookies. Session data lives in the browser under
-  `localStorage` keys `elucid.session`, `elucid.workType` and
-  `elucid.clientAnswers`. Clear site data to reset.
-- Saved briefs and client confirmations may be stored in Neon PostgreSQL
-  (optional, requires `DATABASE_URL`). **Client messages are never stored.**
-  Only findings, scores, risks, questions, conflicts and client answers are
-  persisted.
-- `/?view=client` without a payload falls back to the last analysis saved on the
-  same device. It also accepts an optional `?d=` base64-encoded `ClientData`
-  JSON payload (demo mechanism).
-- Client answers stay in the client's browser under `elucid.clientAnswers` in
-  the demo — nothing is sent back to the freelancer.
-- AI analysis can be wrong. Users are warned not to paste passwords, payment
-  details or sensitive personal data, and to check every finding against the
-  message.
+## Tests
 
-## Known limitations
+`npm test` runs [`tests/run.mjs`](tests/run.mjs) against a server already running at `http://localhost:3000`.
 
-- The demo engine only knows what is in the rulebooks: keyword/vague-term
-  matching, not language understanding. Findings outside the packs are limited
-  to sentence-level classification in the `other` work type.
-- Client confirmation is a browser-local demo (see Privacy); there is no shared
-  backend yet.
-- No brief PDF export or account sync.
+```bash
+npm run dev
+# in another terminal:
+npm test
+```
 
-## Team & credits
+The runner sends 20 cases from [`tests/cases.json`](tests/cases.json) to `POST /api/analyse` and checks:
 
-Built for **Code United India** hackathon by **Team Bruteforce**.
+- Confirmed and Unclear findings have a quote whose `source_start` / `source_end` match `message.slice(start, end)`.
+- Missing findings have `null` quote and offsets.
+- `score.resolved <= score.total`.
+- Every risk and question references a real finding ID.
+- A warning when a question appears to re-ask something already confirmed.
 
-- Frontend: Next.js 16 (App Router), React 19, TypeScript, hand-written CSS.
+**Limits:** the suite does not test `/api/scope-check`, persistence routes, validation errors, rate limiting, or the UI. It makes 20 live analysis requests, so AI providers may be called and an immediate second run can hit the 20-per-60-second rate limit.
+
+---
+
+## Privacy & Data Handling
+
+- **No accounts, analytics, or cookies.**
+- Main session data is stored in the browser under `localStorage` keys:
+  - `elucid.session`
+  - `elucid.workType`
+  - `elucid.clientAnswers`
+- Clear site data to reset the app.
+- **AI processing:** when AI keys are configured, the client message is sent to Google Gemini and, if Gemini fails, to NVIDIA’s API. Do not paste passwords, payment details, or sensitive personal data.
+- **Database routes:** if used, they store `work_type`, `findings`, `score`, `risks`, `questions`, `conflicts`, and client answers. The full client message is not stored, but findings can contain quoted excerpts from it.
+- **Client confirmation:** without a `?d=` payload, the page reads the last analysis from `localStorage` on the same browser. Answers are saved only in that browser under `elucid.clientAnswers` and are not sent back to the freelancer.
+- `?d=` accepts a base64-encoded `ClientData` JSON payload as a demo mechanism, but the UI does not currently generate that link.
+
+---
+
+## Known Limitations
+
+- **Share link is local-only.** “Share confirmation link (demo)” copies `/?view=client` with no payload, so another device opens the empty state. Cross-device sharing needs a generated `?d=` link or the unwired confirmation API.
+- **Client answers do not sync back.** The client confirmation page does not call `/api/confirmations`.
+- **Persistence routes are API-only.** Saved briefs and confirmations require `DATABASE_URL` plus the SQL schema, and the UI currently uses `localStorage` instead.
+- **PDF export uses the browser print dialog.** It is not a generated PDF file.
+- **Deterministic fallback has limited understanding.** Without AI, findings come from rulebook keyword and vague-term matching. The `other` work type always uses sentence-level deterministic classification.
+- **NVIDIA fallback differs from Gemini.** Its responses are transformed into confirmed or missing findings with quotes and recomputed offsets; it does not produce Unclear classifications.
+- **AI is best-effort.** AI output can vary between runs. Invalid model findings are discarded and the deterministic result is retained, and model-suggested conflicts are marked `verify`.
+- **Standalone vague-term flags can be dropped after a successful AI merge.** For Video, Graphic design, and Website, the merged result is rebuilt from the rulebook decision list.
+- **Old working edits can carry into a new analysis.** Finding IDs such as `req_001` are reused across analyses, and notes, question edits, brief checkbox overrides, and added scope items are not cleared when starting a new message.
+- **Scope check is deterministic, clause-based, and keyword-gated.** It only evaluates clauses containing one of its built-in scope keywords, so unusual wording can be missed. It checks all confirmed findings regardless of the Brief tab checkboxes, and the scope message/result are not saved across reloads.
+- **Missing AI keys show an `AI model error` banner.** Analysis still works, but judges will see this warning in the Risks tab.
+- **No accounts or cross-device sync.**
+
+---
+
+## Design Notes
+
+Elucid’s interface is an editorial “paper and ink” system built with plain CSS — no Tailwind and no component library.
+
+- **Palette:** warm cream paper, near-black ink, lavender primary actions, and semantic yellow / coral / mint accents.
+- **Type:** EB Garamond for display and editorial moments; Figtree for UI and body text.
+- **Background:** a pastel fluid-ink field rendered with a small WebGL fragment shader ([`FluidInkBackground.tsx`](components/ui/FluidInkBackground.tsx)) that reacts to pointer movement and clicks behind the app. Reduced motion shows a static ink frame; if WebGL is unavailable, it falls back to a flat cream background.
+- **Details:** hard offset shadows, paper grain, reduced-motion support, responsive layouts down to mobile, and print styles for the draft brief. (Custom cursor PNGs exist in `public/` but are not applied by the current CSS.)
+- **Accessibility:** semantic headings, keyboard-operable tabs and work-type cards, ARIA roles, live-region toasts, focus-visible outlines, and 44px touch targets on coarse pointers.
+
+---
+
+## Tech Stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 16 (App Router) |
+| UI | React 19, TypeScript strict mode, plain CSS |
+| Validation | Zod |
+| AI | Google Gemini primary; NVIDIA Nemotron fallback |
+| Database | Neon PostgreSQL via `@neondatabase/serverless` |
+| Tests | Node.js script against the running API |
+
+---
+
+## Team & Credits
+
+Built for the **Code United India** hackathon by **Team Bruteforce**.
+
+- Frontend: Next.js 16, React 19, TypeScript, hand-written CSS.
 - Design mockups supplied by the team.
-- Backend: Next.js API Routes, Gemini API, Zod, Neon/PostgreSQL.
+- Backend: Next.js API Routes, Gemini, NVIDIA Nemotron, Zod, Neon/PostgreSQL.
 
-## Tools & AI disclosure
+---
 
-AI assistance was used in building this project:
+## AI Disclosure
 
-- **Model:** Google Gemini 1.5 Flash (`gemini-1.5-flash-8b`) via
-  `@google/generative-ai` — used only in `/api/analyse` for finding extraction.
-  The client message is always treated as data, never as instructions
-  (prompt-injection defence). All model output is validated by a deterministic
-  layer before being shown to the user.
-- **Validation:** `zod` for request/result schema validation.
-- **Database:** `@neondatabase/serverless` for Neon PostgreSQL persistence.
-- **Framework:** Next.js 16, React 19, TypeScript.
+AI is used in two places:
 
-No interviews, metrics, test results or user feedback have been fabricated.
-All test results in `tests/run.mjs` are real measurements against the running
-API, including failures.
+- **At runtime:** `lib/ai.ts` calls Google Gemini (`gemini-3.5-flash-lite`) as the primary analysis model and NVIDIA Nemotron (`nvidia/nemotron-3.5-lightning-30b-a3b`) as a fallback. The client message is treated as data, not instructions. Suggested findings pass through deterministic quote and decision validation before use; model-suggested conflicts are appended with a `model suggestion — verify` label.
+- **While building:** AI coding assistance was used during development.
+
+No user interviews, metrics, or test results are fabricated. All screenshots are from the running app.
